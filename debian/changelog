@@ -1,3 +1,10 @@
+lingmo-photos (1.0.21+lingmo5u1) unstable; urgency=medium
+
+  * Add libgdk-pixbuf-2.0-dev to the Debian build dependencies for the
+    non-destructive edit export pipeline.
+
+ -- Lingmo OS Team <team@lingmo.org>  Sun, 22 Nov 2026 03:30:00 +0800
+
 lingmo-photos (1.0.20+lingmo5u1) unstable; urgency=medium
 
   * Add the zh_CN translation catalog for the complete Photos interface.
