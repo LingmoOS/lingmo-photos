@@ -16,6 +16,7 @@ add_library(photos-core STATIC
     src/photostore.cpp
     src/libraryscanner.cpp
     src/editengine.cpp
+    src/exifreader.cpp
 )
 target_include_directories(photos-core PUBLIC src)
 target_link_libraries(photos-core PUBLIC SQLite::SQLite3 Lingmo::SDKBase)
@@ -35,7 +36,7 @@ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/lingmo-photos.desktop DESTINATION ${CM
 
 if(BUILD_TESTING)
     find_package(GTest REQUIRED)
-    add_executable(photos-core-test tests/photostore_test.cpp)
+    add_executable(photos-core-test tests/photostore_test.cpp tests/exifreader_test.cpp tests/editengine_test.cpp tests/libraryscanner_test.cpp)
     target_link_libraries(photos-core-test PRIVATE photos-core GTest::gtest_main)
     add_test(NAME photos-core COMMAND photos-core-test)
     add_executable(lingmo-photos-capture tests/capture.cpp src/photoswindow.cpp src/globalmenu.cpp)
